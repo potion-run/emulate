@@ -1,3 +1,13 @@
+## v0.1.2
+
+### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes
+
+- Require the Emulate providers layer in EmulateService &nbsp;-&nbsp; by **nafees nazik** [<samp>(68bc0)</samp>](https://github.com/potion-run/emulate/commit/68bc006)
+
+##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/potion-run/emulate/compare/v0.1.1...v0.1.2)
+
+---
+
 ## v0.1.1
 
 First release under the `@potion.run` scope, published by the tag workflow with
