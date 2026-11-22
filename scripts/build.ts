@@ -1,19 +1,18 @@
 /**
  * Package build for `@potion.run/emulate`.
  *
- * In the workspace this package resolves from `src/*.ts`: `exports` points
- * straight at source, so consumers and linked checkouts need no build. A
- * published tarball swaps in `publishConfig.exports`, which resolves to the
- * compiled `lib/` output while keeping the `bun` and `worker` conditions on
- * source — the same source-first contract alchemy's own packages publish.
+ * `exports` resolves to the compiled `lib/` output for Node and TypeScript,
+ * while the `bun` and `worker` conditions keep loading source — the same
+ * source-first contract alchemy's own packages publish. `npm publish` does
+ * not apply `publishConfig.exports`, so the map must live in `exports`.
  *
  * Steps:
  *
  * 1. `tsrs -p tsconfig.build.json` emits `lib/*.js` and `lib/*.d.ts`, with
  *    `rewriteRelativeImportExtensions` turning `./Foo.ts` into `./Foo.js`.
  * 2. Copy `NOTICE` next to the output.
- * 3. Verify `publishConfig.exports` names only files the build produced, so a
- *    missing entry point fails here instead of in a consumer's install.
+ * 3. Verify `exports` names only files the build produced, so a missing
+ *    entry point fails here instead of in a consumer's install.
  */
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
@@ -31,7 +30,7 @@ const ExportTarget = Schema.Union([Schema.String, Conditions]);
 const ExportMap = Schema.Record(Schema.String, ExportTarget);
 
 const BuildManifest = Schema.Struct({
-  publishConfig: Schema.optional(Schema.Struct({ exports: Schema.optional(ExportMap) })),
+  exports: ExportMap,
 });
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -54,11 +53,7 @@ const readManifest = () =>
 
 const manifest = readManifest();
 
-const publishedExports = manifest.publishConfig?.exports;
-
-if (publishedExports === undefined) {
-  fail("package.json has no publishConfig.exports. Fix: restore the alchemy-style publish map.");
-}
+const publishedExports = manifest.exports;
 
 const targets = Arr.flatMap(Record.values(publishedExports), (target) =>
   Schema.is(Schema.String)(target) ? [target] : Record.values(target),
@@ -86,7 +81,7 @@ const missing = Arr.filter(builtEntries, (entry) => !existsSync(join(repositoryR
 
 if (missing.length > 0) {
   fail(
-    `publishConfig.exports points at files the build did not produce: ${Arr.join(missing, ", ")}. Fix: check tsconfig.build.json's rootDir/outDir, or the export map.`,
+    `exports points at files the build did not produce: ${Arr.join(missing, ", ")}. Fix: check tsconfig.build.json's rootDir/outDir, or the export map.`,
   );
 }
 
