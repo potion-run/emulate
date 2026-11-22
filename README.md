@@ -10,9 +10,8 @@ npm install alchemy @potion.run/emulate emulate effect
 ```
 
 `effect` 4.1.4 is a peer dependency. `alchemy` is optional: drop it when you
-only use the runtime half. The runtime follows Alchemy's `BetterAuth(options)`
-shape: the factory takes options, and one platform layer supplies the
-transport.
+only use the runtime half. The factory takes options, and one platform layer
+supplies the transport.
 
 A test that seeds a GitHub token and calls the emulated API:
 
