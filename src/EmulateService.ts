@@ -12,6 +12,7 @@ import {
   type SeedConfig,
 } from "emulate";
 import { EmulateDeployUrlError, EmulateStartError } from "./Errors.ts";
+import type { Providers } from "./Providers.ts";
 import type { ServiceName } from "./ServiceOptions.ts";
 
 const DEFAULT_PORT = 0;
@@ -115,7 +116,9 @@ export interface EmulateServiceAttributes {
 export interface EmulateService extends Resource<
   "Emulate.Service",
   EmulateServiceProps,
-  EmulateServiceAttributes
+  EmulateServiceAttributes,
+  never,
+  Providers
 > {}
 
 /**
