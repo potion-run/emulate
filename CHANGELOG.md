@@ -1,3 +1,13 @@
+## v0.1.3
+
+### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes
+
+- Publish compiled exports &nbsp;-&nbsp; by **nafees nazik** [<samp>(daf30)</samp>](https://github.com/potion-run/emulate/commit/daf302e)
+
+##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/potion-run/emulate/compare/v0.1.2...v0.1.3)
+
+---
+
 ## v0.1.2
 
 ### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes
