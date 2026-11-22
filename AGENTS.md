@@ -79,10 +79,10 @@ Alchemy's package conventions, applied to a single package at the repo root:
   `render.ts` renders it, `release-notes.ts` prepends a tag's section to
   `CHANGELOG.md`). Run it via `pnpm release:notes <tag>`; it owns no state and
   only edits `CHANGELOG.md`.
-- `package.json` — source-first `exports` (`./src/*.ts`) plus
-  `publishConfig.exports` mapping to `lib/`, `files: ["lib", "src", "NOTICE",
-  "README.md"]`, `build:package` for the compile step. Copy it, don't invent a
-  bundler.
+- `package.json` — conditional `exports`: `types`/`default` resolve to
+  `lib/`, `bun`/`worker` to `src/` (npm publish does not apply
+  `publishConfig.exports`), `files: ["lib", "src", "NOTICE", "README.md"]`,
+  `build:package` for the compile step. Copy it, don't invent a bundler.
 
 ## API invariants
 
@@ -150,8 +150,8 @@ assertions on our own internals.
 
 `pnpm check && pnpm build && pnpm pack` is the release rehearsal. The tarball
 must contain `lib/`, `src/`, `NOTICE`, `NOTICE` again under `lib/`, `LICENSE`,
-and `README.md`. `scripts/build.ts` fails when `publishConfig.exports` names a
-file the build did not produce.
+and `README.md`. `scripts/build.ts` fails when `exports` names a file the
+build did not produce.
 
 Bump `version` in `package.json`, then generate the entry before tagging:
 
